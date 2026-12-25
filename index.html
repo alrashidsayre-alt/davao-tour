@@ -41,7 +41,11 @@
   </svg>
 
   <div class="hero-in">
-    <h1 class="logo"><img src="images/logo.webp" width="1511" height="563" alt="Al Rashid Sayre, Holy Cross of Davao College"></h1>
+    <h1 style="width:min(760px,100%);margin:0 0 20px;line-height:0;mix-blend-mode:screen">
+      <img src="images/logo.webp" alt="Al Rashid Sayre, Holy Cross of Davao College" style="width:100%;height:auto">
+    </h1>
+    <span id="logo" hidden></span>
+    <span id="sub" hidden></span>
     <p class="genres" id="genres"></p>
     <p class="badge" id="badge"></p>
     <div class="actions">
@@ -71,5 +75,6 @@
   <button class="lb-n" id="lbn" aria-label="Next">&#8250;</button>
 </div>
 <script src="script.js"></script>
+<script>document.title = "Al Rashid Sayre";</script>
 </body>
 </html>
