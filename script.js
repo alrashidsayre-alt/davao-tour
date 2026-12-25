@@ -4,15 +4,12 @@ const TOUR = {
   summary: "Write two or three sentences here about the trip: where you went, who you went with, and what made it worth documenting.",
   director: "Al Rashid Sayre",
   year: 2026,
-  length: "3 days",
+  length: "1 day",
   rating: "9.8",
   info: [
-    ["Duration", "3 days"],
+    ["Duration", "1 day"],
     ["Language", "English, Filipino, Bisaya"],
-    ["Tour dates", "Add your dates"],
-    ["Budget", "Add your budget"],
-    ["Distance", "Add your distance"],
-    ["Collection", "The Mindanao Series"]
+    ["Tour date", "November 24, 2026"]
   ],
   days: [
     { title: "Arrival", time: "Day 1", text: "Replace this with what happened on your first day: where you landed, where you ate, what surprised you." },
