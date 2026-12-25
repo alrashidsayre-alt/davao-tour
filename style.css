@@ -16,8 +16,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bolt{animation:bolt 7s infinite}
 @keyframes bolt{0%,92%,100%{opacity:0}93%{opacity:1}95%{opacity:.1}96%{opacity:.9}}
 
-.logo{font:400 clamp(88px,17vw,210px)/.82 Anton,Impact,sans-serif;letter-spacing:.015em;background:linear-gradient(180deg,#f1ffe8 0,#9be05f 34%,#37813a 60%,#0d2e19 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #04130a) drop-shadow(0 0 26px rgba(140,255,79,.28))}
-.sub{font:italic 700 clamp(15px,2.4vw,28px) Barlow,sans-serif;letter-spacing:.62em;color:var(--g);text-shadow:0 0 18px rgba(140,255,79,.55);margin:.3em 0 1.6em .15em;transform:skewX(-10deg);transform-origin:left}
+.logo{width:min(760px,100%);margin:0 0 20px;line-height:0;mix-blend-mode:screen}
+.logo img{width:100%;height:auto}
 .genres{font-weight:600;font-size:19px}
 .genres i{font-style:normal;color:var(--mut);margin:0 .55em}
 .badge{margin:.7em 0 1.4em;font-weight:600}
@@ -90,4 +90,4 @@ footer a:hover{color:var(--g)}
   .lb figure{max-width:92vw}.lb-n{position:absolute;bottom:10px}#lbp{left:10px}#lbn{right:10px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bolt{animation:none}}
-@media print{#ash,.pill,.actions,.lb{display:none!important}body{background:#fff;color:#000}.logo{-webkit-text-fill-color:#000;filter:none}}
+@media print{#ash,.pill,.actions,.lb{display:none!important}body{background:#fff;color:#000}.logo{mix-blend-mode:normal;background:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}}

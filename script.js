@@ -1,10 +1,4 @@
-/* ============================================================
-   EDIT THIS BLOCK: it's the only part you need to change.
-   Everything on the page is built from it.
-   ============================================================ */
 const TOUR = {
-  title: "DAVAO",
-  tagline: "THE TOUR",
   genres: ["Travel", "Adventure", "Food"],
   badge: "Rated <b>10/10</b> by the director",
   summary: "Write two or three sentences here about the trip: where you went, who you went with, and what made it worth documenting.",
@@ -25,8 +19,6 @@ const TOUR = {
     { title: "The main event", time: "Day 2", text: "Replace this with the biggest stop of the trip and what it felt like to be there." },
     { title: "Last stop", time: "Day 3", text: "Replace this with how it ended and what you'd tell someone planning the same trip." }
   ],
-  // Put photos in the images/ folder and list them here. Leave src empty to show a placeholder.
-  // shape: "tall", "wide" or "" (normal)
   photos: [
     { src: "", caption: "Photo 1: add a caption", shape: "wide" },
     { src: "", caption: "Photo 2: add a caption", shape: "tall" },
@@ -36,15 +28,10 @@ const TOUR = {
     { src: "", caption: "Photo 6: add a caption", shape: "wide" }
   ],
   cast: { name: "Al Rashid Sayre", role: "Explorer, photographer, director", photo: "images/al-rashid.jpg" },
-  links: [["Email", ""], ["Facebook", ""], ["Instagram", ""]]   // add the link next to each name
+  links: [["Email", ""], ["Facebook", ""], ["Instagram", ""]]
 };
 
-/* ---------------------------- the page ---------------------------- */
 const $ = s => document.querySelector(s);
-const tc = t => t.toLowerCase().replace(/\b\w/g, m => m.toUpperCase());
-document.title = `${tc(TOUR.title)}: ${tc(TOUR.tagline)} | ${TOUR.director}`;
-$("#logo").textContent = TOUR.title;
-$("#sub").textContent = TOUR.tagline.split("").join(" ");
 $("#genres").innerHTML = TOUR.genres.join("<i>&bull;</i>");
 $("#badge").innerHTML = "<b>&#9733;</b> " + TOUR.badge;
 $("#meta").innerHTML = `${TOUR.year} <span class="tag">4K</span> ${TOUR.length} <span class="star">&#9733; ${TOUR.rating}</span>`;
@@ -69,14 +56,12 @@ img.onerror = () => { img.remove(); av.append(initials); };
 $("#foot").innerHTML = `<span>&copy; ${TOUR.year} ${TOUR.director}. Davao City, Philippines.</span><span>` +
   TOUR.links.filter(l => l[1]).map(l => `<a href="${l[1]}" rel="noopener">${l[0]}</a>`).join("") + "</span>";
 
-/* buttons */
 $("#play").onclick = () => $("#itinerary").scrollIntoView();
 $("#save").onclick = () => print();
 $("#share").onclick = async () => {
   try { await navigator.clipboard.writeText(location.href); $("#share").title = "Link copied!"; } catch { prompt("Copy this link:", location.href); }
 };
 
-/* photo viewer */
 let cur = 0;
 const lb = $("#lb"), show = i => {
   cur = (i + TOUR.photos.length) % TOUR.photos.length;
@@ -97,13 +82,11 @@ addEventListener("keydown", e => {
   if (e.key === "ArrowRight") show(cur + 1);
 });
 
-/* nav highlight */
 const links = [...document.querySelectorAll(".pill a")];
 ["#home", "#itinerary", "#gallery", "#cast"].forEach(id => new IntersectionObserver(es => es.forEach(en => {
   if (en.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === id));
 }), { rootMargin: "-45% 0px -50% 0px" }).observe($(id)));
 
-/* drifting ash (skipped if you prefer reduced motion) */
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const cv = $("#ash"), x = cv.getContext("2d"); let w, h;
