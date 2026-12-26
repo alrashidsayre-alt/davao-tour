@@ -1,11 +1,11 @@
 const TOUR = {
   genres: ["Travel", "Adventure", "Food"],
-  badge: "Rated <b>10/10</b> by the director",
-  summary: "A one-day educational tour in Davao City, with visits to PLDT VITRO, Jairosoft and the Public Safety and Security Office.",
+
+  summary: "A one-day educational tour in Davao City, with visits to PLDT VITRO, Jairosoft and the Public Safety and Security Office PLUS a BUFFET 101.",
   director: "Al Rashid Sayre",
   year: 2026,
   length: "1 day",
-  rating: "9.8",
+  rating: "10/10",
   info: [
     ["Duration", "1 day"],
     ["Language", "English, Filipino, Bisaya"],
