@@ -1,7 +1,7 @@
 const TOUR = {
   genres: ["Travel", "Adventure", "Food"],
   badge: "Rated <b>10/10</b> by the director",
-  summary: "A one-day educational tour in Davao City, with visits to PLDT VITRO, Jairosoft, Buffet 101 and the Public Safety and Security Office.",
+  summary: "A one-day educational tour in Davao City, with visits to PLDT VITRO, Jairosoft and the Public Safety and Security Office.",
   director: "Al Rashid Sayre",
   year: 2026,
   length: "1 day",
@@ -12,12 +12,34 @@ const TOUR = {
     ["Tour date", "November 24, 2026"]
   ],
   days: [
-    { title: "Boarding the bus", time: "7:30 AM", text: "We assembled at the HCDC campus, met our tour guides and boarded our assigned coaster. At 8:00 a.m. we set off for the company visits.", photos: [0, 1, 2] }
+    { title: "Boarding the bus", time: "7:30 AM", text: "We assembled at the HCDC campus, met our tour guides and boarded our assigned coaster. At 8:00 a.m. we set off for the company visits.", photos: [0, 1, 2] },
+    { title: "PLDT VITRO, Inc.", time: "9:00 AM", text: "Our first company visit. We sat in on a presentation at the PLDT Innolab, where one topic was how NFV enables flexible, scalable telecom infrastructure.", photos: [3, 4] },
+    { title: "Lunch at Buffet 101", time: "11:30 AM", text: "Time for an eat-all-you-can lunch at Buffet 101 International Cuisine in SM Lanang, with a look around the Christmas-decorated mall afterwards.", photos: [5, 6, 7, 8] },
+    { title: "Jairosoft, Inc.", time: "2:00 PM", text: "Our next company visit was Jairosoft, where we saw a networking practice lab and a computer room, and sat down for a presentation.", photos: [9, 10, 11, 12, 13] },
+    { title: "Public Safety and Security Office", time: "4:30 PM", text: "Our last visit of the day was the Public Safety and Security Office of Davao City, where we gathered in a conference room for a briefing that showed the City Government quality policy.", photos: [14, 15, 16, 17, 18, 19, 20] }
   ],
   photos: [
     { src: "images/ep1-boarding.webp", caption: "Boarding the bus", shape: "tall" },
     { src: "images/ep1-coaster.webp", caption: "Inside the coaster", shape: "tall" },
-    { src: "images/ep1-itinerary.webp", caption: "Our itinerary for the day", shape: "tall" }
+    { src: "images/ep1-itinerary.webp", caption: "Our itinerary for the day", shape: "tall" },
+    { src: "images/ep2-pldt-arrival.webp", caption: "Arriving at PLDT", shape: "tall" },
+    { src: "images/ep2-pldt-talk.webp", caption: "Presentation at PLDT Innolab", shape: "tall" },
+    { src: "images/ep3-buffet-entrance.webp", caption: "Arriving at Buffet 101", shape: "tall" },
+    { src: "images/ep3-buffet-plate.webp", caption: "My plate", shape: "tall" },
+    { src: "images/ep3-buffet-counter.webp", caption: "The Japanese food counter", shape: "tall" },
+    { src: "images/ep3-mall-cover.webp", video: "images/ep3-mall.mp4", caption: "\u25B6 Video: inside SM Lanang", shape: "tall" },
+    { src: "images/ep4-jairosoft-building.webp", caption: "The Jairosoft building", shape: "tall" },
+    { src: "images/ep4-jairosoft-network-lab.webp", caption: "Networking practice lab", shape: "wide" },
+    { src: "images/ep4-jairosoft-computer-lab.webp", caption: "Computer room", shape: "wide" },
+    { src: "images/ep4-jairosoft-lobby.webp", caption: "Gathering in the lobby", shape: "wide" },
+    { src: "images/ep4-jairosoft-talk.webp", caption: "Presentation at Jairosoft", shape: "tall" },
+    { src: "images/ep5-psso-building.webp", caption: "The PSSO building", shape: "tall" },
+    { src: "images/ep5-psso-entrance.webp", caption: "Entering the office", shape: "tall" },
+    { src: "images/ep5-psso-briefing.webp", caption: "In the conference room", shape: "tall" },
+    { src: "images/ep5-psso-emblem.webp", caption: "The PSSO emblem and flags", shape: "tall" },
+    { src: "images/ep5-psso-quality-policy.webp", caption: "The quality policy on screen", shape: "tall" },
+    { src: "images/ep5-psso-outside.webp", caption: "View from outside the office", shape: "tall" },
+    { src: "images/ep5-psso-video-cover.webp", video: "images/ep5-psso.mp4", caption: "\u25B6 Video: inside the conference room", shape: "tall" }
   ],
   cast: { name: "Al Rashid Sayre", role: "Explorer, photographer, director", photo: "images/al-rashid.jpg" },
   links: [["Email", ""], ["Facebook", ""], ["Instagram", ""]]
@@ -60,18 +82,21 @@ let cur = 0;
 const lb = $("#lb"), show = i => {
   cur = (i + TOUR.photos.length) % TOUR.photos.length;
   const p = TOUR.photos[cur];
-  $("#lbf").innerHTML = tileArt(p, cur) + `<figcaption>${p.caption}</figcaption>`;
+  $("#lbf").innerHTML = (p.video
+    ? `<video src="${p.video}" poster="${p.src}" controls autoplay playsinline style="max-width:100%;max-height:74vh"></video>`
+    : tileArt(p, cur)) + `<figcaption>${p.caption}</figcaption>`;
   lb.hidden = false;
 };
 $("#grid").onclick = $("#days").onclick = e => { const t = e.target.closest(".tile"); if (t) show(+t.dataset.i); };
 $("#view").onclick = () => show(0);
-$("#lbx").onclick = () => (lb.hidden = true);
+const shut = () => { lb.hidden = true; $("#lbf").innerHTML = ""; };
+$("#lbx").onclick = shut;
 $("#lbp").onclick = () => show(cur - 1);
 $("#lbn").onclick = () => show(cur + 1);
-lb.onclick = e => { if (e.target === lb) lb.hidden = true; };
+lb.onclick = e => { if (e.target === lb) shut(); };
 addEventListener("keydown", e => {
   if (lb.hidden) return;
-  if (e.key === "Escape") lb.hidden = true;
+  if (e.key === "Escape") shut();
   if (e.key === "ArrowLeft") show(cur - 1);
   if (e.key === "ArrowRight") show(cur + 1);
 });
