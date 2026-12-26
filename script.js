@@ -1,7 +1,7 @@
 const TOUR = {
   genres: ["Travel", "Adventure", "Food"],
   badge: "Rated <b>10/10</b> by the director",
-  summary: "Write two or three sentences here about the trip: where you went, who you went with, and what made it worth documenting.",
+  summary: "A one-day educational tour in Davao City, with visits to PLDT VITRO, Jairosoft, Central 911 and the Public Safety and Security Office.",
   director: "Al Rashid Sayre",
   year: 2026,
   length: "1 day",
@@ -12,17 +12,12 @@ const TOUR = {
     ["Tour date", "November 24, 2026"]
   ],
   days: [
-    { title: "Arrival", time: "Day 1", text: "Replace this with what happened on your first day: where you landed, where you ate, what surprised you." },
-    { title: "The main event", time: "Day 2", text: "Replace this with the biggest stop of the trip and what it felt like to be there." },
-    { title: "Last stop", time: "Day 3", text: "Replace this with how it ended and what you'd tell someone planning the same trip." }
+    { title: "Boarding the bus", time: "7:30 AM", text: "We assembled at the HCDC campus, met our tour guides and boarded our assigned coaster. At 8:00 a.m. we set off for the company visits.", photos: [0, 1, 2] }
   ],
   photos: [
-    { src: "", caption: "Photo 1: add a caption", shape: "wide" },
-    { src: "", caption: "Photo 2: add a caption", shape: "tall" },
-    { src: "", caption: "Photo 3: add a caption", shape: "" },
-    { src: "", caption: "Photo 4: add a caption", shape: "" },
-    { src: "", caption: "Photo 5: add a caption", shape: "tall" },
-    { src: "", caption: "Photo 6: add a caption", shape: "wide" }
+    { src: "images/ep1-boarding.webp", caption: "Boarding the bus", shape: "tall" },
+    { src: "images/ep1-coaster.webp", caption: "Inside the coaster", shape: "tall" },
+    { src: "images/ep1-itinerary.webp", caption: "Our itinerary for the day", shape: "tall" }
   ],
   cast: { name: "Al Rashid Sayre", role: "Explorer, photographer, director", photo: "images/al-rashid.jpg" },
   links: [["Email", ""], ["Facebook", ""], ["Instagram", ""]]
@@ -36,15 +31,17 @@ $("#director").textContent = TOUR.director;
 $("#desc").textContent = TOUR.summary;
 $("#info").innerHTML = "<dl>" + TOUR.info.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("") + "</dl>";
 
-$("#days").innerHTML = TOUR.days.map((d, i) =>
-  `<article class="day"><span class="n">${i + 1}</span><div><h3>${d.title}</h3><p>${d.text}</p></div><span class="t">${d.time}</span></article>`).join("");
-
 const hues = [160, 28, 190, 120, 12, 205];
 const tileArt = (p, i) => p.src
   ? `<img src="${p.src}" alt="${p.caption}" loading="lazy" onerror="this.outerHTML='<div class=ph>Photo missing</div>'">`
   : `<div class="ph" style="background:linear-gradient(140deg,hsl(${hues[i % 6]} 55% 22%),#060b0c)">${p.caption.split(":")[0]}</div>`;
 $("#grid").innerHTML = TOUR.photos.map((p, i) =>
   `<button class="tile ${p.shape}" data-i="${i}" data-cap="${p.caption}" aria-label="Open ${p.caption}">${tileArt(p, i)}</button>`).join("");
+
+$("#days").innerHTML = TOUR.days.map((d, i) =>
+  `<article class="day"><span class="n">${i + 1}</span><div><h3>${d.title}</h3><p>${d.text}</p><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">` +
+  d.photos.map(n => `<button class="tile" data-i="${n}" data-cap="${TOUR.photos[n].caption}" aria-label="Open ${TOUR.photos[n].caption}" style="width:150px;height:110px">${tileArt(TOUR.photos[n], n)}</button>`).join("") +
+  `</div></div><span class="t">${d.time}</span></article>`).join("");
 
 const c = TOUR.cast, initials = c.name.split(" ").map(w => w[0]).slice(0, 2).join("");
 $("#castRow").innerHTML = `<div class="member"><div class="avatar"><img src="${c.photo}" alt="${c.name}"></div><b>${c.name}</b><span>${c.role}</span></div>`;
@@ -66,7 +63,7 @@ const lb = $("#lb"), show = i => {
   $("#lbf").innerHTML = tileArt(p, cur) + `<figcaption>${p.caption}</figcaption>`;
   lb.hidden = false;
 };
-$("#grid").onclick = e => { const t = e.target.closest(".tile"); if (t) show(+t.dataset.i); };
+$("#grid").onclick = $("#days").onclick = e => { const t = e.target.closest(".tile"); if (t) show(+t.dataset.i); };
 $("#view").onclick = () => show(0);
 $("#lbx").onclick = () => (lb.hidden = true);
 $("#lbp").onclick = () => show(cur - 1);
